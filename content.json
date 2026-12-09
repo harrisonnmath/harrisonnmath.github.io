@@ -1,17 +1,18 @@
 {
   "name": "Nicholas Harrison",
-  "role": "Postdoctoral Fellow in Mathematics",
+  "role": "Alan Mekler Postdoctoral Fellow in Mathematics",
   "affiliation": "Simon Fraser University",
-  "intro": "Fluid equations, nonlocal interactions, and the influence of geometry.",
-  "bio": "I study partial differential equations, with interests in fluid dynamics, regularity and ill-posedness, and aggregation–diffusion equations on curved spaces.",
+  "intro": "My research is currently focused on aggregation-diffusion PDEs on Riemannian manifolds, investigating the influence of the underlying geometry on the dynamics. My PhD was on regularity problems for the incompressible Euler equations.",
+  "bio": "",
   "photo": "assets/profile.webp",
   "email": "nick_harrison@sfu.ca",
   "cv": "assets/CV.pdf",
+  "dissertation": "assets/dissertation.pdf",
   "cards": [
     {
       "id": "research",
       "title": "Research",
-      "description": "Papers, projects & abstracts",
+      "description": "",
       "url": "#research",
       "illustration": "flow",
       "color": "cream"
@@ -19,7 +20,7 @@
     {
       "id": "teaching",
       "title": "Teaching",
-      "description": "Courses, lecture notes & tutorials",
+      "description": "",
       "url": "#teaching",
       "illustration": "book",
       "color": "sage"
@@ -27,7 +28,7 @@
     {
       "id": "talks",
       "title": "Talks & conferences",
-      "description": "Presentations & scientific gatherings",
+      "description": "",
       "url": "#talks",
       "illustration": "talk",
       "color": "cream"
@@ -35,15 +36,15 @@
     {
       "id": "about",
       "title": "Off the clock",
-      "description": "Climbing, nature & other interests",
+      "description": "",
       "url": "#about",
       "illustration": "nature",
       "color": "cream"
     },
     {
       "id": "contact",
-      "title": "CV & contact",
-      "description": "Academic background & getting in touch",
+      "title": "Contact",
+      "description": "",
       "url": "#contact",
       "illustration": "mail",
       "color": "sage"
@@ -51,11 +52,13 @@
   ],
   "papers": [
     {
-      "title": "Strong Ill-Posedness of the Surface Quasi-Geostrophic Equations in Wᵏ,¹(ℝ²)",
+      "title": "Strong Ill-Posedness for the Surface Quasi-Geostrophic Equations in Wᵏ,¹(ℝ²)",
       "authors": "Elaine Cozzi, Nicholas Harrison, and Zachary Radke",
-      "status": "Manuscript · November 2026",
-      "description": "We establish the ill-posedness of the surface quasi-geostrophic equations in Sobolev spaces W<sup>k,1</sup>(ℝ<sup>2</sup>) for every integer k ≥ 3. This includes the critical space W<sup>3,1</sup>(ℝ<sup>2</sup>). The proof is built on ideas developed in [BGZ26](https://arxiv.org/abs/2610.04872), in particular the use of a theorem of Bonami and Poornima.",
-      "url": "",
+      "status": "Preprint · arXiv:2611.34893 · November 2026",
+      "description": "We establish ill-posedness of the surface quasi-geostrophic equations in Sobolev spaces W<sup>k,1</sup>(ℝ<sup>2</sup>) for every integer k ≥ 3. This includes the scaling critical space W<sup>3,1</sup>(ℝ<sup>2</sup>). We build on ideas from ([arXiv:2610.04872](https://arxiv.org/abs/2610.04872)); in particular, we use a theorem of Bonami and Poornima to construct a basic building block, or packet, which obeys a linear evolution approximating that of the perturbation of the background solution to SQG. The Bonami-Poornima theorem ensures that this packet has both small initial W<sup>k,1</sup> norm and large W<sup>k,1</sup> norm at positive times. We then implement a process known as many packet dilution, which allows one to construct an initial perturbation as a sum of sufficiently many packets to dilute the effect of the nonlinear term. This initial perturbation leads to the desired norm inflation. To establish instantaneous blow-up of the W<sup>k,1</sup>(ℝ<sup>2</sup>) norm, we also prove a local well-posedness result in the critical Sobolev-Lorentz space W<sup>2,(2,1)</sup>(ℝ<sup>2</sup>). This result gives a uniform lower bound on the existence time for solutions with bounded W<sup>k,1</sup>(ℝ<sup>2</sup>) data, even though the solutions' W<sup>k,1</sup>(ℝ<sup>2</sup>) norms may become arbitrarily large in arbitrarily short time.",
+      "url": "assets/papers/sqg-illposedness-author.pdf",
+      "source": "https://arxiv.org/abs/2611.34893",
+      "pdfLabel": "Author PDF",
       "detail": "sqg"
     },
     {
@@ -360,14 +363,49 @@
       "url": ""
     }
   ],
-  "about": "Away from mathematics, I enjoy rock climbing, spending time outdoors, and looking for mushrooms. This is a place for occasional photographs and notes from outside the office.",
+  "about": "",
   "aboutLinks": [],
   "researchIntro": "",
   "teachingIntro": "Courses I have taught and supported at Simon Fraser University, Oregon State University, and Western Washington University.",
   "notebook": {
-    "title": "Off the clock",
-    "subtitle": "Notes from beyond the blackboard",
-    "pages": []
+    "title": "Some photos from my life",
+    "pages": [
+      {
+        "photo": "assets/album/IMG_0942.webp",
+        "alt": "Two people smiling beside a river with autumn trees behind them.",
+        "title": "",
+        "caption": "Me + my wife, Sarah",
+        "date": ""
+      },
+      {
+        "photo": "assets/album/IMG_0998.webp",
+        "alt": "A smiling person holding a black-and-white cat beside a dog.",
+        "title": "",
+        "caption": "Sarah + Luigi",
+        "date": ""
+      },
+      {
+        "photo": "assets/album/IMG_1746.webp",
+        "alt": "A brindle dog wearing plush antlers, a Santa hat and a purple harness.",
+        "title": "",
+        "caption": "Coco Bean",
+        "date": ""
+      },
+      {
+        "photo": "assets/album/IMG_8299.webp",
+        "alt": "A small curly-haired dog wearing a gray hoodie.",
+        "title": "",
+        "caption": "Oreo",
+        "date": ""
+      },
+      {
+        "photo": "assets/album/IMG_9191.webp",
+        "alt": "Two cats resting on a blanket beneath a decorated Christmas tree.",
+        "title": "",
+        "caption": "Dunker + Mousse",
+        "date": ""
+      }
+    ]
   },
   "conferencesOrganized": [
     {

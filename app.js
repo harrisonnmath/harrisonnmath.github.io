@@ -15,10 +15,10 @@ let data;
 try{data=JSON.parse(sessionStorage.getItem('website-preview')||'null');if(!new URLSearchParams(location.search).has('preview'))data=null;}catch{}
 try{data=data||await (await fetch('content.json',{cache:'no-store'})).json();}catch{$('#main').innerHTML='<h1>Unable to load the website</h1><p>Please refresh or check that content.json is available.</p>';throw Error('Content unavailable');}
 document.querySelectorAll('[data-name]').forEach(el=>el.textContent=data.name);
-const card=c=>`<a class="pinned-card ${esc(c.color)}" href="${esc(safe(c.url)||'#'+c.id)}"><span class="pin" aria-hidden="true"></span><h2>${esc(c.title)}</h2><p>${esc(c.description)}</p>${art(c.illustration)}</a>`;
+const card=c=>`<a class="pinned-card ${esc(c.color)}" href="${esc(safe(c.url)||'#'+c.id)}"><span class="pin" aria-hidden="true"></span><h2>${esc(c.title)}</h2>${c.description ? `<p>${esc(c.description)}</p>` : ''}${art(c.illustration)}</a>`;
 const portrait=()=>data.photo&&(/^(data:image\/(png|jpeg|webp);base64,|assets\/|https:\/\/)/.test(data.photo))?`<img src="${esc(data.photo)}" alt="${esc(data.name)}" class="portrait-img">`:'<div class="portrait-placeholder" aria-label="Profile photo placeholder"><svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="34" r="19"/><path d="M15 99V87a35 35 0 0170 0v12Z"/></svg><span>Profile photo</span></div>';
 const back='<a class="back-link" href="#home">Back to the trailhead</a>';
-const head=(label,title,desc,backLink=back)=>`${backLink}<header class="page-intro"><span class="eyebrow">${label}</span><h1>${esc(title)}</h1>${desc?`<p class="lede">${esc(desc)}</p>`:''}</header>`;
+const head=(label,title,desc,backLink=back)=>`${backLink}<header class="page-intro">${label ? `<span class="eyebrow">${label}</span>` : ''}<h1>${esc(title)}</h1>${desc?`<p class="lede">${esc(desc)}</p>`:''}</header>`;
 const coauthorWebsites={
  'Elaine Cozzi':'https://sites.google.com/view/elainecozzi/home',
  'Zachary Radke':'https://sites.google.com/view/zacharyradke/home'
@@ -27,21 +27,27 @@ const authorLinks=value=>esc(value).replace(/\b(Elaine Cozzi|Zachary Radke)\b/g,
 // Abstracts allow citation links and mathematical superscripts/subscripts only.
 const abstractText=value=>esc(value).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(_,label,url)=>`<a href="${url}">${label}</a>`).replace(/&lt;(\/?)(sup|sub)&gt;/g,'<$1$2>');
 const listItem=(x,type)=>`<article class="entry"><div class="entry-meta">${x.authors?authorLinks(x.authors):esc(x.term||x.date||'')}</div><h2>${esc(x.title)}</h2>${x.status?`<p class="entry-status">${esc(x.status)}</p>`:''}${type==='paper'?(x.description?`<details class="paper-abstract"><summary>Abstract</summary><p>${abstractText(x.description)}</p></details>`:''):`<p>${esc(x.description)}</p>`}<div class="entry-links">${safe(x.url)?`<a class="text-link" href="${esc(safe(x.url))}">${type==='paper'?esc(x.pdfLabel||'Read paper (PDF)'):'Open resource'}</a>`:''}${safe(x.publisher)?`<a class="text-link" href="${esc(safe(x.publisher))}">Journal version</a>`:''}${safe(x.source)?`<a class="text-link" href="${esc(safe(x.source))}">arXiv record</a>`:''}</div></article>`;
+function homeDocumentLinks() {
+  const links = [[data.cv, 'Read my CV'], [data.dissertation, 'Read my Dissertation']]
+    .filter(([url]) => safe(url))
+    .map(([url, label]) => `<a class="text-link" href="${esc(safe(url))}">${label}</a>`);
+  return links.length ? `<div class="entry-links">${links.join('')}</div>` : '';
+}
 function render(){
  let route=location.hash.slice(1).split('/')[0]||'home';if(['results-map','paper','sqg'].includes(route))route='research';let html='';
  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+route));
- if(route==='home')html=`<section class="hero"><div class="hero-copy"><span class="eyebrow">MATHEMATICS · ${esc(data.affiliation)}</span><h1>${esc(data.name)}</h1><p class="role">${esc(data.role)}</p><span class="accent-rule"></span><p class="hero-intro">${esc(data.intro)}</p>${safe(data.cv)?`<div class="entry-links"><a class="text-link" href="${esc(safe(data.cv))}">Read my CV</a></div>`:''}</div><div class="hero-contours" aria-hidden="true">${art('flow')}</div><figure class="portrait">${portrait()}</figure></section><section class="noticeboard" aria-label="Explore the website">${data.cards.map(card).join('')}</section>`;
+ if(route==='home')html=`<section class="hero"><div class="hero-copy"><span class="eyebrow">MATHEMATICS · ${esc(data.affiliation)}</span><h1>${esc(data.name)}</h1><p class="role">${esc(data.role)}</p><span class="accent-rule"></span><p class="hero-intro">${esc(data.intro)}</p>${homeDocumentLinks()}</div><div class="hero-contours" aria-hidden="true">${art('flow')}</div><figure class="portrait">${portrait()}</figure></section><section class="noticeboard" aria-label="Explore the website">${data.cards.map(card).join('')}</section>`;
  else if(route==='research')html=head('RESEARCH','Research',data.researchIntro)+`<div class="topic-tags"><span>Fluid dynamics</span><span>Endpoint regularity</span><span>Aggregation–diffusion</span><span>PDEs on Riemannian Manifolds</span></div><section class="entries research-papers">${data.papers.map(x=>listItem(x,'paper')).join('')||'<p>New papers will appear here.</p>'}</section>`;
  else if(route==='teaching')html=head('TEACHING','Teaching',data.teachingIntro)+renderTeaching();
- else if(route==='talks')html=head('TALKS & CONFERENCES','Talks & conferences','Presentations and conference participation, drawn from my CV.')+renderTalks();
- else if(route==='about')html=head('OFF THE CLOCK','Beyond the blackboard',data.about)+notebookMarkup()+`<div class="about-layout"><div class="about-art">${art('nature')}</div><div><h2>A few things I enjoy</h2><ul class="interest-list"><li>Rock climbing</li><li>Time in nature</li><li>Mushrooms and field discoveries</li></ul>${(data.aboutLinks||[]).filter(x=>safe(x.url)).map(x=>`<p><a href="${esc(safe(x.url))}">${esc(x.title)}</a></p>`).join('')}</div></div>`;
- else if(route==='contact')html=head('CV & CONTACT','Get in touch',data.bio)+`<section class="contact-grid"><article><h2>Affiliation</h2><p>${esc(data.role)}<br>${esc(data.affiliation)}</p></article><article><h2>Email</h2>${data.email?`<a class="text-link" href="mailto:${esc(data.email)}">${esc(data.email)}</a>`:'<p>Email address to be added.</p>'}</article><article><h2>Curriculum vitae</h2>${safe(data.cv)?`<a class="text-link" href="${esc(safe(data.cv))}">Read my CV</a>`:'<p>CV to be added.</p>'}</article></section>`;
+ else if(route==='talks')html=head('TALKS & CONFERENCES','Talks & conferences')+renderTalks();
+ else if(route==='about')html=back+notebookMarkup();
+ else if(route==='contact')html=head('','Contact',data.bio)+`<section class="contact-grid"><article><h2>Affiliation</h2><p>${esc(data.role)}<br>${esc(data.affiliation)}</p></article><article><h2>Email</h2>${data.email?`<a class="text-link" href="mailto:${esc(data.email)}">${esc(data.email)}</a>`:'<p>Email address to be added.</p>'}</article><article><h2>Curriculum vitae</h2>${safe(data.cv)?`<a class="text-link" href="${esc(safe(data.cv))}">Read my CV</a>`:'<p>CV to be added.</p>'}</article></section>`;
  else if(route==='lab')html=head('MATH LAB','How often does the better team win?','Explore a simple model: each team scores an independent Poisson number of goals. Change the expected goals and compare the possible outcomes.')+`<section class="lab"><div class="lab-controls"><label>Team A expected goals <output id="a-out">1.8</output><input id="a" type="range" min="0" max="5" value="1.8" step="0.1"></label><label>Team B expected goals <output id="b-out">1.2</output><input id="b" type="range" min="0" max="5" value="1.2" step="0.1"></label></div><div id="probabilities" aria-live="polite"></div><div class="match-result" id="match-result">Try playing a match with these parameters.</div><button id="simulate" class="primary-button">Play a match</button><details><summary>Inside the model</summary><p>The probability of k goals is P(X = k) = e⁻λ λᵏ / k!. We sum the independent score probabilities over wins, draws, and losses. Results concern regulation time; the model ignores tactical changes and overtime.</p></details></section>`;
 
  else html=head('PAGE NOT FOUND','This page has moved.','Return to the noticeboard to keep exploring.');
  $('#main').innerHTML=html;
- document.title=(route==='home'?'':({research:'Research',teaching:'Teaching',talks:'Talks & conferences',about:'Off the clock',contact:'CV & contact'}[route]||'Page')+' · ')+data.name;
- if(route==='about')setupNotebook(data,esc,art);
+ document.title=(route==='home'?'':({research:'Research',teaching:'Teaching',talks:'Talks & conferences',about:'Off the clock',contact:'Contact'}[route]||'Page')+' · ')+data.name;
+ if(route==='about')setupNotebook(data,esc);
  $('#announcer').textContent=route==='home'?'Noticeboard':document.title;
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);$('#main').focus({preventScroll:true});});render();
